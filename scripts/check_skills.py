@@ -39,6 +39,10 @@ actual = {rel.as_posix() for rel, _ in skills.values()}
 problems += [f"README.md: does not list {p}" for p in sorted(actual - listed)]
 problems += [f"README.md: lists {p}, which does not exist" for p in sorted(listed - actual)]
 
+parts = {p.stem for p in (ROOT / "assets/parts").glob("*.svg")}
+for name in sorted(parts ^ set(skills)):
+    problems.append(f"assets/parts: {name} is out of step with the skills, so redraw the pictures")
+
 # A hyphenated name in backticks that starts like a skill must be a real skill.
 verbs = {name.split("-")[0] for name in skills}
 for name, (rel, text) in skills.items():
@@ -56,7 +60,7 @@ words_file = ROOT / "private-words.txt"
 if words_file.exists():
     words = [w.strip() for w in words_file.read_text(encoding="utf-8").splitlines() if w.strip()]
     for path in sorted(ROOT.rglob("*")):
-        if ".git" in path.parts or path == words_file or not path.is_file():
+        if {".git", "node_modules"} & set(path.parts) or path == words_file or not path.is_file():
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         for word in words:

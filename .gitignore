@@ -2,3 +2,4 @@ private-words.txt
 project-log.md
 __pycache__/
 .DS_Store
+node_modules/
