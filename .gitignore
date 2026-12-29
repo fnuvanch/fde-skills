@@ -3,3 +3,6 @@ project-log.md
 __pycache__/
 .DS_Store
 node_modules/
+brief-checklist.md
+assumptions.md
+data-issues.md

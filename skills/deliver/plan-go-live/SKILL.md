@@ -1,15 +1,17 @@
 ---
 name: plan-go-live
 description: Use when moving a client tool from pilot or demo to daily use. Covers readiness checks, a parallel run, rollout, rollback and who owns what afterwards.
+disable-model-invocation: true
 ---
 
 # Plan a go-live
 
 ## Ready when
 
-- Known gaps in the ARD are closed or accepted in writing.
+- Every row in the ARD's known gaps table is closed, or accepted by a named person.
 - Data loads on schedule, and a failed check stops the load.
-- Logins and permissions are tested with real roles.
+- Logins and permissions are tested with real roles, and the client's security reviewer has approved it.
+- If it uses an AI model, `evaluate-ai-output` passes on the final version.
 - Backups have been restored once, not only taken.
 - A named client owner and a support contact exist.
 - Users have done their real task on it.

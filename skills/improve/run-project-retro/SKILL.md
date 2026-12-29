@@ -9,7 +9,7 @@ Turn what went wrong into better skills for the next project. The person approve
 
 ## 1. Collect
 
-Read `project-log.md`, reviewer comments, and the differences between the first "ready" version and the one used. If there is no log, rebuild it from the conversation and files, and say that it was rebuilt.
+Read `project-log.md`, reviewer comments, and the differences between the first "ready" version and the one used. If a skill name is missing in the log, find it now. If there is no log, rebuild it from the conversation and files, and say that it was rebuilt.
 
 Ask the person: what took the most rework, and what should stay the same?
 
@@ -33,7 +33,7 @@ Missed rules matter most. They show that the skill says the right thing in a way
 - The second time, on another project: style and preferences. Until then, they go on the watchlist in `TRACK-RECORD.md`.
 - Change a sentence before adding one. If a skill passes 100 lines, merge, cut or split.
 - After three projects, question rules that never caught anything and skills that were never used.
-- When a general-practice skill has been used on a real project, correct it from what happened and remove its status note.
+- When a general-practice skill has been used on a real project, correct it from what happened. Remove its status note and its `disable-model-invocation` line, so Claude can choose it.
 
 **No client information.** No names, figures, quotes or file contents, even disguised. Write the rule generally, and invent any example.
 
@@ -43,18 +43,17 @@ For each correction, name the exact line that would have prevented it and what w
 
 If the person agrees to spend the time, run a small task with the old and new versions and compare. Say which tests you did.
 
-Run `python3 scripts/check_skills.py`. It checks structure, links between skills, and any private words listed in `private-words.txt`, a local file that is never committed.
+List this client's names, people, products and places in `private-words.txt`, one per line. Git ignores that file, so a fresh clone won't have it. Then run `python3 scripts/check_skills.py` and `python3 -m unittest discover tests`.
 
 ## 5. Propose
 
 1. Make a branch, such as `retro-2`.
-2. Commit one skill per commit, with the reason and no client names.
-3. Update `TRACK-RECORD.md`: this project's row and the watchlist.
-4. If a skill was added, removed or used for the first time, update its row and the counts in `README.md`, and redraw the pictures with `npm install && npm run make` in `assets/source`.
-5. Raise the version in `.claude-plugin/plugin.json`, so that installed copies update.
-6. Open a pull request with a table: general description of the correction, cause, edit. List what you decided not to change.
+2. Edit one skill per commit, with the reason and no client names. If the commit adds, removes or first uses a skill, include its row and the counts in `README.md`, its row in `start-client-project`, and the redrawn pictures. To redraw, run `npm ci && npm run make` in `assets/source`, with Node 18 or later and internet access.
+3. Update `TRACK-RECORD.md`: this project's row, the types of correction, and the watchlist.
+4. Raise the version in `.claude-plugin/plugin.json`, so that installed copies update.
+5. Open a pull request with a table: general description of the correction, cause, edit. List what you decided not to change.
 
-Leave merging to the person. If they decline an edit, record the reason on the watchlist. After merging, remind them to update the installed plugin.
+Leave merging to the person. If they decline an edit, remove it from the branch and add it with their reason to "Declined edits" in `TRACK-RECORD.md`, before they merge. After merging, remind them to update the installed plugin.
 
 Without GitHub access, give the person the edits as a patch.
 

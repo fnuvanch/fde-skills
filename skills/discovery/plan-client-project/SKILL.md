@@ -1,18 +1,18 @@
 ---
 name: plan-client-project
-description: Use when planning a client build. Turns a brief into a short plan with deliverables, scope, exclusions, dated steps with done tests, and what to cut first if time runs short.
+description: Use when the brief has been read and the build needs a plan. Turns it into a short plan with deliverables, scope, exclusions, dated steps with done tests, and what to cut first if time runs short.
 ---
 
 # Plan a client project
 
-Start from `brief-checklist.md` and the user statement. Look at the data for an hour before planning, since the plan depends on how bad it is. Mark any early figures as preliminary.
+Start from the user statement and requests in `brief-checklist.md`. Look at the data for an hour before planning, since the plan depends on how bad it is. Mark any early figures as preliminary.
 
 ## Plan contents, about a page
 
 1. **What we are solving:** the user, the decision, and why they doubt the current answer.
 2. **Deliverables:** what gets sent, in what form, by when, and the length limit of each document.
 3. **What it has to do:** at most five things.
-4. **Left out, by name:** logins, live connections, forecasting, chat, or whatever doesn't serve the decision.
+4. **Left out, by name:** logins, live connections, forecasting, chat, or whatever doesn't serve the decision. If people outside the team will use it, say who checks access, personal data and security, and when.
 5. **Steps:** each with a date and a "done when" that someone else could check.
 6. **Approach:** numbers before screens, and which stack. Match the client's or employer's stack unless there is a reason not to.
 7. **Risks and questions.**

@@ -1,6 +1,7 @@
-// Draws the README images from the skills folder. Run: npm install && npm run make
+// Draws the README images from the skills folder. Run: npm ci && npm run make
 // Every skill is one part, nested on a sheet of metal the way a shop lays out a laser cut.
-// Filled part: used on a project. Outline only: drafted from general practice.
+// Filled part: used on a project. Outline only: the skill ends with a line that starts
+// "Status: drafted from general practice".
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,7 +52,8 @@ const pick = (list) => list[Math.floor(rnd() * list.length)];
 
 // ---- skills ----
 const skills = CATS.flatMap((cat) =>
-  fs.readdirSync(path.join(root, "skills", cat.id)).sort().map((name) => {
+  fs.readdirSync(path.join(root, "skills", cat.id)).sort()
+    .filter((name) => fs.existsSync(path.join(root, "skills", cat.id, name, "SKILL.md"))).map((name) => {
     const body = fs.readFileSync(path.join(root, "skills", cat.id, name, "SKILL.md"), "utf8");
     return { name, cat, used: !/^Status: drafted from general practice/m.test(body) };
   }));
@@ -200,22 +202,23 @@ for (const [theme, t] of Object.entries(THEMES)) {
 const wrap = (str) => { const w = str.split(" "); const m = Math.ceil(w.length / 2); return w.length < 3 ? [str] : [w.slice(0, m).join(" "), w.slice(m).join(" ")]; };
 const LOOP = ["Corrections are logged on every project.", "The retro proposes edits, and you approve them."];
 const line = (d, color) => `<path fill="none" stroke="${color}" stroke-width="4" stroke-linejoin="round" d="${d}"/>`;
+const LAST = CATS.length - 1;
 const counts = Object.fromEntries(CATS.map((c) => [c.id, skills.filter((s) => s.cat === c).length]));
 for (const [theme, t] of Object.entries(THEMES)) {
   // Wide
   const pw = 176, ph = 150, gap = 5, tab = 13;
   let wide = "";
   CATS.forEach((c, i) => {
-    const x = 6 + i * (pw + gap), y = 6, r = x + pw, b = y + ph, first = i === 0, last = i === 6;
+    const x = 6 + i * (pw + gap), y = 6, r = x + pw, b = y + ph, first = i === 0, last = i === LAST;
     wide += `<path fill="${c.color}" d="M${x + 8} ${y}H${r - 8}l8 8${last ? "" : `V${y + 55}h${tab}v40h${-tab}`}V${b - 8}l-8 8H${x + 8}l-8 -8${first ? "" : `V${y + 95 + gap}h${tab + 0}v${-(40 + 2 * gap)}h${-tab}`}V${y + 8}Z"/>`;
     const tx = x + 16;
     wide += type(text, c.name, tx, y + 42, 28, c.ink);
-    wide += type(text, `${counts[c.id]} skills`, tx, b - 18, 19, c.ink);
+    wide += type(text, `${counts[c.id]} skill${counts[c.id] === 1 ? "" : "s"}`, tx, b - 18, 19, c.ink);
     wrap(c.gives).forEach((l, j) => { wide += type(text, l, x + 4, b + 34 + j * 25, 20, t.page); });
   });
-  const x0 = 6 + pw / 2, x6 = 6 + 6 * (pw + gap) + pw / 2, base = 290, up = 226;
-  wide += line(`M${x6} ${up}V${base - 14}a14 14 0 0 1 -14 14H${x0 + 14}a14 14 0 0 1 -14 -14V${up + 4}`, CATS[6].color);
-  wide += line(`M${x0 - 11} ${up + 14}L${x0} ${up + 2}L${x0 + 11} ${up + 14}`, CATS[6].color);
+  const x0 = 6 + pw / 2, x6 = 6 + LAST * (pw + gap) + pw / 2, base = 290, up = 226;
+  wide += line(`M${x6} ${up}V${base - 14}a14 14 0 0 1 -14 14H${x0 + 14}a14 14 0 0 1 -14 -14V${up + 4}`, CATS[LAST].color);
+  wide += line(`M${x0 - 11} ${up + 14}L${x0} ${up + 2}L${x0 + 11} ${up + 14}`, CATS[LAST].color);
   wide += type(text, LOOP.join(" "), W / 2, base - 22, 22, t.page, "middle");
   save(`map-${theme}.svg`, svg(W, 298, "Seven stages from discovery to improvement, with a loop back to the start", wide));
 
@@ -223,14 +226,14 @@ for (const [theme, t] of Object.entries(THEMES)) {
   const nw = 440, rowH = 74;
   let tall = "";
   CATS.forEach((c, i) => {
-    const x = 6, y = 6 + i * (rowH + 5), r = nw, b = y + rowH, last = i === 6, cx = 70;
+    const x = 6, y = 6 + i * (rowH + 5), r = nw, b = y + rowH, last = i === LAST, cx = 70;
     tall += `<path fill="${c.color}" d="M${x + 8} ${y}${i ? `H${cx - 25}v12h50v-12` : ""}H${r - 8}l8 8V${b - 8}l-8 8${last ? "" : `H${cx + 20}v12h-40v-12`}H${x + 8}l-8 -8V${y + 8}Z"/>`;
     tall += type(text, c.name, 118, y + 33, 26, c.ink) + type(text, c.gives, 118, y + 59, 20, c.ink) + type(text, `${counts[c.id]}`, r - 18, y + 46, 26, c.ink, "end");
   });
-  const top = 6 + rowH / 2, bottom = 6 + 6 * (rowH + 5) + rowH / 2, lx = 482;
-  tall += line(`M${nw + 4} ${bottom}H${lx - 14}a14 14 0 0 0 14 -14V${top + 14}a14 14 0 0 0 -14 -14H${nw + 6}`, CATS[6].color);
-  tall += line(`M${nw + 16} ${top - 11}L${nw + 5} ${top}L${nw + 16} ${top + 11}`, CATS[6].color);
-  LOOP.forEach((l, j) => { tall += type(text, l, 6, 6 + 7 * (rowH + 5) + 28 + j * 28, 21, t.page); });
+  const top = 6 + rowH / 2, bottom = 6 + LAST * (rowH + 5) + rowH / 2, lx = 482;
+  tall += line(`M${nw + 4} ${bottom}H${lx - 14}a14 14 0 0 0 14 -14V${top + 14}a14 14 0 0 0 -14 -14H${nw + 6}`, CATS[LAST].color);
+  tall += line(`M${nw + 16} ${top - 11}L${nw + 5} ${top}L${nw + 16} ${top + 11}`, CATS[LAST].color);
+  LOOP.forEach((l, j) => { tall += type(text, l, 6, 6 + CATS.length * (rowH + 5) + 28 + j * 28, 21, t.page); });
   save(`map-${theme}-phone.svg`, svg(490, 630, "Seven stages from discovery to improvement, with a loop back to the start", tall));
 }
 
