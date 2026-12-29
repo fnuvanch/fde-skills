@@ -19,7 +19,7 @@ Keep it to about five questions, most important first. Draft it in the sender's 
 
 Then keep working on the assumptions. Record each one in `assumptions.md`:
 
-| Assumption | Value used | What it affects | Confirmed by | Date |
-|---|---|---|---|---|
+| Assumption | Value used | Setting in the code | What it affects | Confirmed by | Date |
+|---|---|---|---|---|---|
 
-A manager's answer isn't the client's answer, so name who confirmed it. When an answer arrives, change the setting, list which figures moved, and use `update-after-change`.
+A manager's answer isn't the client's answer, so name who confirmed it. When an answer arrives, update the row and the setting, and list which figures moved. If they did, use `update-after-change`. An answer isn't a correction, so it doesn't go in the log.

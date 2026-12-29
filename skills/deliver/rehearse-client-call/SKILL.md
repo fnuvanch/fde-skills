@@ -5,6 +5,8 @@ description: Use to prepare for a client meeting, demo, design review or walkthr
 
 # Rehearse a client call
 
+Claude writes the script and plays the other side. The person practises aloud.
+
 1. **Set the scene.** Who is there, what each cares about, how long it is, and what you want agreed by the end.
 2. **Play the other person.** State the business problem as they would, then ask them questions in character.
 3. **Give the person's side.** The problem in thirty seconds, how it was broken down, why this design, and what else could have worked and why it wasn't chosen.

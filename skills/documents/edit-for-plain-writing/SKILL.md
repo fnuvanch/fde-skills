@@ -21,7 +21,7 @@ Give the person the list of titles to reword in their own way. Readers notice th
 
 ## Then the sentences
 
-- **Vague to exact.** "Some fuel costs were off, so we cleaned them up" becomes "Twelve fill-ups, $4,300 in total, were charged to one truck. Each truck is now charged by miles driven."
+- **Vague to exact.** "Some fuel costs were off, so we cleaned them up" becomes "Twelve fill-ups, \$4,300 in total, were charged to one truck. Each truck is now charged by miles driven."
 - **Cut slogans** and bold one-liners that summarize what the next sentence says anyway.
 - **Cut drama:** clipped fragments, "not X, but Y" used for effect, rhetorical questions, groups of three for rhythm.
 - **Cut hype words** such as powerful, seamless, robust and unlock.

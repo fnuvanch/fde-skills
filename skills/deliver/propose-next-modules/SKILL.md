@@ -14,6 +14,7 @@ For each, at most three:
 - **Proof.** Run the idea on past data: when would it have warned them, and about what?
 - **Value** to the client, labeled as an estimate, with the method.
 - **Needs:** data, access, changes in how people work.
+- **Client or product:** what stays specific to this client, and what the employer could build once for everyone.
 - **Fit** with the employer's existing products, by their real names. Check the catalog.
 
 Order them by value, how ready the data is, and what each makes possible for the next. The first should be small enough to prove quickly.

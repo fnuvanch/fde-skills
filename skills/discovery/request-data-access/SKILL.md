@@ -1,6 +1,7 @@
 ---
 name: request-data-access
 description: Use when asking a client for data exports, system access or credentials. Writes a minimal, specific request covering fields, dates, format, security and an owner.
+disable-model-invocation: true
 ---
 
 # Request data access
