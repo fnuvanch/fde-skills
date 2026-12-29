@@ -29,7 +29,7 @@ The reader is the business owner who signs it. They should be able to check each
 
 - One need per row. If it contains "and", consider splitting it.
 - State the need, not the technology. That belongs in the ARD.
-- Status is honest: in place, partly in place, or proposed.
+- Status is honest: in place, partly in place, or proposed. The ARD uses the same three.
 - Leave signatures, dates, prices and signers' names blank unless given to you. Never fill in an approval.
 - Keep IDs stable once shared. If they change, update everything that cites them.
 - Note who really confirmed each rule. A manager's confirmation isn't the client's.

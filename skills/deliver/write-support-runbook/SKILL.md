@@ -1,6 +1,7 @@
 ---
 name: write-support-runbook
 description: Use when handing a client tool to a support team, colleague or the client's IT. Documents daily operation, known failures, fixes, contacts and safe changes.
+disable-model-invocation: true
 ---
 
 # Write a support runbook

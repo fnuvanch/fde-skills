@@ -15,22 +15,22 @@ Go through `brief-checklist.md` and fill in "Answered at" with the exact sentenc
 
 Make a table of every fact used more than once, with the tool as the reference:
 
-| Fact | Tool | Client note | Technical note | BRD | ARD | Slides |
-|---|---|---|---|---|---|---|
+| Fact | Tool | Each other file, one column each |
+|---|---|---|
 
 Compare value, rounding, date, unit and name. Watch for one fact with two figures, a rounded limit that is no longer safe, labels the tool no longer uses, and test counts or version numbers.
 
-`scripts/find_terms.py` in the skills repository searches Word, PowerPoint, text and zip files for old wording or figures:
+Search every file for old wording or figures with the script that comes with this skill:
 
-`python3 scripts/find_terms.py FOLDER "old label" "12,300"`
+`python3 "${CLAUDE_SKILL_DIR}/scripts/find_terms.py" FOLDER "old label" "12,300"`
 
-If the script isn't available, extract the text and search it.
+It reads Word, PowerPoint, Excel, text and zip files, and PDFs if `pdftotext` is installed. It skips folders named `archive`. It lists any file it couldn't read, and those need checking by eye, as do screenshots. "Nothing found" covers only the files it read.
 
 ## Each file
 
 - Lists that claim to be complete are complete.
-- Copies inside a package match the loose ones.
+- Copies inside a package match the ones sent separately.
 - Nothing refers to a file the reader won't have.
 - Render every page and look: length limit, cut-off text, stray signature pages, stale screenshots.
 
-Report what was compared and what couldn't be checked, such as layout in Word itself.
+Report what was compared and what couldn't be checked, such as layout in Word itself. If anything was wrong after a version was called ready, use `log-correction`.

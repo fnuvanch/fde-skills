@@ -12,11 +12,11 @@ Two pages at most, for someone who will question the method. Use exact, professi
 1. **Summary:** result, recommendation, and one line on confidence.
 2. **How to run the tool:** complete steps, and one good record to open first.
 3. **Design decisions:** each with its reason. Include where you departed from the client's instruction.
-4. **Data issues and treatment:**
+4. **Data issues and treatment,** shortened from `data-issues.md`, with the same counts and values:
 
 | Issue | Where it appears | Treatment |
 |---|---|---|
-| Fuel is charged to one truck | fuel.csv: 12 fill-ups, $4,300 | Each truck is charged by miles driven |
+| Fuel is charged to one truck | fuel.csv: 12 fill-ups, \$4,300 | Each truck is charged by miles driven |
 
 5. **Assumptions:** confirmed, and by whom, then unconfirmed, and what each could affect.
 6. **Validation:** what was reconciled, worked by hand and recalculated. Explain any two correct figures that look as if they disagree.

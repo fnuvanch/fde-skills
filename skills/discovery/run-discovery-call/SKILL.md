@@ -1,9 +1,12 @@
 ---
 name: run-discovery-call
 description: Use to prepare for or write up a first call or site visit with a client. Gives questions about their work, a note format, and a follow-up that confirms what was heard.
+disable-model-invocation: true
 ---
 
 # Run a discovery call
+
+The person holds the call. Claude prepares the questions beforehand and writes it up afterwards.
 
 ## Before
 
@@ -33,7 +36,7 @@ Write up:
 - Disagreements between people in the room.
 - Open questions and promises, each with an owner.
 
-Send a short summary asking them to correct it. Then update `brief-checklist.md`.
+Draft a short summary asking them to correct it. The person sends it unless they say otherwise. Then update `brief-checklist.md`.
 
 ---
 Status: drafted from general practice and not yet used on a real project. Correct it after the first use.

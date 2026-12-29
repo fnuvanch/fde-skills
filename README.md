@@ -33,8 +33,8 @@ To get changes after a merge, run `/plugin marketplace update fde-skills`, then 
 
 Every skill is one of the parts in the picture at the top.
 
-- **Filled part** (27 skills): based on one complete practice build in December 2026, with made-up client data.
-- **Outlined part** (8 skills): drafted from general practice and not used on a project yet.
+- **Filled part** (23 skills): based on one complete practice build in December 2026, with made-up client data.
+- **Outlined part** (12 skills): drafted from general practice and not used on a project yet. Claude won't open these by itself. Type the name, such as `/fde-skills:run-discovery-call`.
 
 No skill has been used on a second project yet.
 
@@ -44,8 +44,7 @@ Understand the client, the user and the job, then agree the scope.
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
-| <img src="assets/parts/start-client-project.svg" width="36" height="36" alt="Filled part"> | [start-client-project](skills/discovery/start-client-project/SKILL.md) | Set up a project and see which skill comes next |
-| <img src="assets/parts/read-client-brief.svg" width="36" height="36" alt="Filled part"> | [read-client-brief](skills/discovery/read-client-brief/SKILL.md) | Turn a brief into a checklist and a clear user need |
+| <img src="assets/parts/start-client-project.svg" width="36" height="36" alt="Filled part"> | [start-client-project](skills/discovery/start-client-project/SKILL.md) | Read the brief, set up the project and see which skill comes next |
 | <img src="assets/parts/write-client-questions.svg" width="36" height="36" alt="Filled part"> | [write-client-questions](skills/discovery/write-client-questions/SKILL.md) | Ask only what changes the result, with fallback assumptions |
 | <img src="assets/parts/plan-client-project.svg" width="36" height="36" alt="Filled part"> | [plan-client-project](skills/discovery/plan-client-project/SKILL.md) | Agree scope, exclusions, dates and what to cut first |
 | <img src="assets/parts/run-discovery-call.svg" width="36" height="36" alt="Outlined part"> | [run-discovery-call](skills/discovery/run-discovery-call/SKILL.md) | Prepare for a first call and write it up. *Not used yet* |
@@ -58,10 +57,12 @@ Find what is wrong in the data, fix it visibly, and give it a structure.
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
-| <img src="assets/parts/audit-client-data.svg" width="36" height="36" alt="Filled part"> | [audit-client-data](skills/data/audit-client-data/SKILL.md) | Find the errors that would make the numbers wrong |
-| <img src="assets/parts/correct-client-data.svg" width="36" height="36" alt="Filled part"> | [correct-client-data](skills/data/correct-client-data/SKILL.md) | Fix data through named, visible rules |
+| <img src="assets/parts/clean-client-data.svg" width="36" height="36" alt="Filled part"> | [clean-client-data](skills/data/clean-client-data/SKILL.md) | Find the errors in an export and fix each through a visible rule |
+| <img src="assets/parts/extract-document-data.svg" width="36" height="36" alt="Outlined part"> | [extract-document-data](skills/data/extract-document-data/SKILL.md) | Pull facts from PDFs and emails, with a quote behind each. *Not used yet* |
+| <img src="assets/parts/match-duplicate-records.svg" width="36" height="36" alt="Outlined part"> | [match-duplicate-records](skills/data/match-duplicate-records/SKILL.md) | Match the same customer or item across systems. *Not used yet* |
 | <img src="assets/parts/model-business-objects.svg" width="36" height="36" alt="Filled part"> | [model-business-objects](skills/data/model-business-objects/SKILL.md) | Build a shared data model or ontology |
 | <img src="assets/parts/plan-system-connection.svg" width="36" height="36" alt="Outlined part"> | [plan-system-connection](skills/data/plan-system-connection/SKILL.md) | Move from file exports to a live, read-only feed. *Not used yet* |
+| <img src="assets/parts/plan-write-back.svg" width="36" height="36" alt="Outlined part"> | [plan-write-back](skills/data/plan-write-back/SKILL.md) | Change records in a live system safely. *Not used yet* |
 
 ### Build
 
@@ -71,8 +72,7 @@ Turn the data into results and a tool people can use.
 |---|---|---|
 | <img src="assets/parts/build-calculation-engine.svg" width="36" height="36" alt="Filled part"> | [build-calculation-engine](skills/build/build-calculation-engine/SKILL.md) | Write testable business logic before screens |
 | <img src="assets/parts/explain-gap-drivers.svg" width="36" height="36" alt="Filled part"> | [explain-gap-drivers](skills/build/explain-gap-drivers/SKILL.md) | Show why actual differs from plan |
-| <img src="assets/parts/design-first-screen.svg" width="36" height="36" alt="Filled part"> | [design-first-screen](skills/build/design-first-screen/SKILL.md) | Design a home screen that leads with the takeaway |
-| <img src="assets/parts/write-interface-text.svg" width="36" height="36" alt="Filled part"> | [write-interface-text](skills/build/write-interface-text/SKILL.md) | Write short, true labels and messages |
+| <img src="assets/parts/design-client-screens.svg" width="36" height="36" alt="Filled part"> | [design-client-screens](skills/build/design-client-screens/SKILL.md) | Design screens and wording that lead with the takeaway |
 | <img src="assets/parts/package-client-tool.svg" width="36" height="36" alt="Filled part"> | [package-client-tool](skills/build/package-client-tool/SKILL.md) | Hand over something that runs from an empty folder |
 
 ### Validate
@@ -82,8 +82,8 @@ Prove the numbers, get outside eyes, and keep every file in agreement.
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/check-the-numbers.svg" width="36" height="36" alt="Filled part"> | [check-the-numbers](skills/validate/check-the-numbers/SKILL.md) | Prove results four ways |
-| <img src="assets/parts/get-outside-review.svg" width="36" height="36" alt="Filled part"> | [get-outside-review](skills/validate/get-outside-review/SKILL.md) | Get a cold read from someone like the user |
-| <img src="assets/parts/triage-review-feedback.svg" width="36" height="36" alt="Filled part"> | [triage-review-feedback](skills/validate/triage-review-feedback/SKILL.md) | Check, sort and answer feedback or an audit |
+| <img src="assets/parts/run-outside-review.svg" width="36" height="36" alt="Filled part"> | [run-outside-review](skills/validate/run-outside-review/SKILL.md) | Get a cold read, then check and answer the feedback |
+| <img src="assets/parts/evaluate-ai-output.svg" width="36" height="36" alt="Outlined part"> | [evaluate-ai-output](skills/validate/evaluate-ai-output/SKILL.md) | Measure how often an AI model is right, and set a pass mark. *Not used yet* |
 | <img src="assets/parts/check-deliverables-agree.svg" width="36" height="36" alt="Filled part"> | [check-deliverables-agree](skills/validate/check-deliverables-agree/SKILL.md) | Match every file to the brief and to each other |
 
 ### Client documents
@@ -133,6 +133,6 @@ Record corrections and turn them into better skills.
 ## Rules for this repository
 
 - No client names, figures, quotes or files. Examples are invented.
-- Before each commit, run `python3 scripts/check_skills.py`. To block client names, list them in `private-words.txt`, one per line. Git ignores that file.
-- `scripts/find_terms.py` finds old wording or figures across Word, PowerPoint, text and zip files.
-- When a skill is added, removed or used for the first time, redraw the pictures: `cd assets/source && npm install && npm run make`.
+- Before each commit, run `python3 scripts/check_skills.py`. It needs a list of client names in `private-words.txt`, one per line. Git ignores that file.
+- Test the scripts with `python3 -m unittest discover tests`. GitHub runs both checks on every pull request, except the client names.
+- When a skill is added, removed or used for the first time, redraw the pictures: `cd assets/source && npm ci && npm run make`.

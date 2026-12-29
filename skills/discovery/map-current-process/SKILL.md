@@ -1,6 +1,7 @@
 ---
 name: map-current-process
 description: Use to document how a client's work happens today, before designing a change. Produces a step table showing people, systems, handoffs, delays and where data goes wrong.
+disable-model-invocation: true
 ---
 
 # Map the current process
@@ -20,7 +21,7 @@ Then mark:
 
 Check the map with two people who do the work. If they disagree, record both versions, since that is a finding.
 
-End with the one or two steps where better information would change a decision. Link each known data problem to the step that causes it, so `audit-client-data` knows where to look and the fix can happen at the source.
+End with the one or two steps where better information would change a decision. Link each known data problem to the step that causes it, so `clean-client-data` knows where to look and the fix can happen at the source.
 
 ---
 Status: drafted from general practice and not yet used on a real project. Correct it after the first use.

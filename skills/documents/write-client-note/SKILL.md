@@ -1,6 +1,6 @@
 ---
 name: write-client-note
-description: Use when writing a short findings note or letter to a client owner or executive. One page with the answer first, then actions, data errors and next steps in plain language.
+description: Use when writing a short findings note or letter to the client's decision-maker. One page with the answer first, then actions, data errors and next steps in plain language.
 ---
 
 # Write a client note

@@ -1,6 +1,7 @@
 ---
 name: write-status-update
 description: Use for a weekly or milestone update to a client or manager during a project. Gives progress against the plan, decisions needed, risks and next steps in under a page.
+disable-model-invocation: true
 ---
 
 # Write a status update
