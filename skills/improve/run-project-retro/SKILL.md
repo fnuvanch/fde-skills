@@ -50,8 +50,9 @@ Run `python3 scripts/check_skills.py`. It checks structure, links between skills
 1. Make a branch, such as `retro-2`.
 2. Commit one skill per commit, with the reason and no client names.
 3. Update `TRACK-RECORD.md`: this project's row and the watchlist.
-4. Raise the version in `.claude-plugin/plugin.json`, so that installed copies update.
-5. Open a pull request with a table: general description of the correction, cause, edit. List what you decided not to change.
+4. If a skill was added, removed or used for the first time, update its row and the counts in `README.md`, and redraw the pictures with `npm install && npm run make` in `assets/source`.
+5. Raise the version in `.claude-plugin/plugin.json`, so that installed copies update.
+6. Open a pull request with a table: general description of the correction, cause, edit. List what you decided not to change.
 
 Leave merging to the person. If they decline an edit, record the reason on the watchlist. After merging, remind them to update the installed plugin.
 
