@@ -44,4 +44,4 @@ Give every other main page the same shape: summary first, detail behind.
 
 Look at real screenshots on laptop and phone widths, with the longest names, no data, and keyboard only. Then ask someone new, "What is this telling you?" If they start describing the layout, simplify it.
 
-After changing a label, use `update-after-change`, since the old one also lives in exports, tests, screenshots and documents.
+After changing a label, check that a longer label still fits at every width. Then use `update-after-change`, since the old one also lives in exports, tests, screenshots and documents.
