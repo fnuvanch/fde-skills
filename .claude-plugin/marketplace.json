@@ -1,0 +1,14 @@
+{
+  "name": "fde-skills",
+  "description": "Private skills for forward deployed engineering work.",
+  "owner": {
+    "name": "fnuvanch"
+  },
+  "plugins": [
+    {
+      "name": "fde-skills",
+      "source": "./",
+      "description": "Specific skills for each step of a client project."
+    }
+  ]
+}
