@@ -42,7 +42,7 @@ No skill has been used on a second project yet.
 
 Understand the client, the user and the job, then agree the scope.
 
-| | Skill | Use it to |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/start-client-project.svg" width="36" height="36" alt="Filled part"> | [start-client-project](skills/discovery/start-client-project/SKILL.md) | Set up a project and see which skill comes next |
 | <img src="assets/parts/read-client-brief.svg" width="36" height="36" alt="Filled part"> | [read-client-brief](skills/discovery/read-client-brief/SKILL.md) | Turn a brief into a checklist and a clear user need |
@@ -56,7 +56,7 @@ Understand the client, the user and the job, then agree the scope.
 
 Find what is wrong in the data, fix it visibly, and give it a structure.
 
-| | Skill | Use it to |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/audit-client-data.svg" width="36" height="36" alt="Filled part"> | [audit-client-data](skills/data/audit-client-data/SKILL.md) | Find the errors that would make the numbers wrong |
 | <img src="assets/parts/correct-client-data.svg" width="36" height="36" alt="Filled part"> | [correct-client-data](skills/data/correct-client-data/SKILL.md) | Fix data through named, visible rules |
@@ -67,7 +67,7 @@ Find what is wrong in the data, fix it visibly, and give it a structure.
 
 Turn the data into results and a tool people can use.
 
-| | Skill | Use it to |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/build-calculation-engine.svg" width="36" height="36" alt="Filled part"> | [build-calculation-engine](skills/build/build-calculation-engine/SKILL.md) | Write testable business logic before screens |
 | <img src="assets/parts/explain-gap-drivers.svg" width="36" height="36" alt="Filled part"> | [explain-gap-drivers](skills/build/explain-gap-drivers/SKILL.md) | Show why actual differs from plan |
@@ -79,7 +79,7 @@ Turn the data into results and a tool people can use.
 
 Prove the numbers, get outside eyes, and keep every file in agreement.
 
-| | Skill | Use it to |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/check-the-numbers.svg" width="36" height="36" alt="Filled part"> | [check-the-numbers](skills/validate/check-the-numbers/SKILL.md) | Prove results four ways |
 | <img src="assets/parts/get-outside-review.svg" width="36" height="36" alt="Filled part"> | [get-outside-review](skills/validate/get-outside-review/SKILL.md) | Get a cold read from someone like the user |
@@ -90,7 +90,7 @@ Prove the numbers, get outside eyes, and keep every file in agreement.
 
 Write what the client reads, signs and acts on.
 
-| | Skill | Use it to |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/write-client-note.svg" width="36" height="36" alt="Filled part"> | [write-client-note](skills/documents/write-client-note/SKILL.md) | Write a one-page findings note for an owner |
 | <img src="assets/parts/write-technical-note.svg" width="36" height="36" alt="Filled part"> | [write-technical-note](skills/documents/write-technical-note/SKILL.md) | Write up method, assumptions and limits |
@@ -103,7 +103,7 @@ Write what the client reads, signs and acts on.
 
 Present the work, keep it current, and move it into daily use.
 
-| | Skill | Use it to |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/create-client-deck.svg" width="36" height="36" alt="Filled part"> | [create-client-deck](skills/deliver/create-client-deck/SKILL.md) | Make a short deck from the finished work |
 | <img src="assets/parts/rehearse-client-call.svg" width="36" height="36" alt="Filled part"> | [rehearse-client-call](skills/deliver/rehearse-client-call/SKILL.md) | Practise a demo and hard questions |
@@ -117,7 +117,7 @@ Present the work, keep it current, and move it into daily use.
 
 Record corrections and turn them into better skills.
 
-| | Skill | Use it to |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Skill | Use it to |
 |---|---|---|
 | <img src="assets/parts/log-correction.svg" width="36" height="36" alt="Filled part"> | [log-correction](skills/improve/log-correction/SKILL.md) | Record a correction and its cause |
 | <img src="assets/parts/run-project-retro.svg" width="36" height="36" alt="Filled part"> | [run-project-retro](skills/improve/run-project-retro/SKILL.md) | Turn corrections into skill edits to approve |

@@ -208,7 +208,7 @@ for (const [theme, t] of Object.entries(THEMES)) {
   CATS.forEach((c, i) => {
     const x = 6 + i * (pw + gap), y = 6, r = x + pw, b = y + ph, first = i === 0, last = i === 6;
     wide += `<path fill="${c.color}" d="M${x + 8} ${y}H${r - 8}l8 8${last ? "" : `V${y + 55}h${tab}v40h${-tab}`}V${b - 8}l-8 8H${x + 8}l-8 -8${first ? "" : `V${y + 95 + gap}h${tab + 0}v${-(40 + 2 * gap)}h${-tab}`}V${y + 8}Z"/>`;
-    const tx = x + (first ? 16 : 26);
+    const tx = x + 16;
     wide += type(text, c.name, tx, y + 42, 28, c.ink);
     wide += type(text, `${counts[c.id]} skills`, tx, b - 18, 19, c.ink);
     wrap(c.gives).forEach((l, j) => { wide += type(text, l, x + 4, b + 34 + j * 25, 20, t.page); });
