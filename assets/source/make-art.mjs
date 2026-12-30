@@ -1,5 +1,6 @@
 // Draws the README images from the skills folder. Run: npm ci && npm run make
-// Every skill is one part, nested on a sheet of metal the way a shop lays out a laser cut.
+// Every skill is one part, nested on a sheet of metal the way a shop lays out a laser cut,
+// and stamped with its own icon.
 // Filled part: used on a project. Outline only: the skill ends with a line that starts
 // "Status: drafted from general practice".
 import fs from "node:fs";
@@ -22,6 +23,22 @@ const CATS = [
   { id: "deliver", name: "Deliver", gives: "A tool in daily use", color: "#3568D4", ink: "#FFFFFF" },
   { id: "improve", name: "Improve", gives: "Better skills", color: "#138496", ink: "#FFFFFF" },
 ];
+// One icon per skill, never used twice. A name is an icon from tabler.io/icons (MIT license).
+// A list is a drawing made for this repository, on the same 24 by 24 grid.
+const ICONS = {
+  "start-client-project": "compass", "write-client-questions": "mail-question", "plan-client-project": "calendar-check",
+  "run-discovery-call": "phone-call", "map-current-process": "route", "request-data-access": "key",
+  "clean-client-data": "spray", "extract-document-data": "text-scan-2", "match-duplicate-records": "layers-intersect",
+  "model-business-objects": "sitemap", "plan-system-connection": "plug-connected", "plan-write-back": "database-edit",
+  "build-calculation-engine": "calculator", "design-client-screens": "layout-dashboard", "package-client-tool": "package",
+  "explain-gap-drivers": ["M3 4h4v16h-4z", "M10 4h4v7h-4z", "M17 11h4v9h-4z"],
+  "check-deliverables-agree": "copy-check", "check-the-numbers": "scale", "evaluate-ai-output": "robot", "run-outside-review": "eye-check",
+  "create-brd": "signature", "create-ard": "geometry", "edit-for-plain-writing": "eraser",
+  "write-client-note": "mail", "write-status-update": "traffic-lights", "write-technical-note": "file-code",
+  "create-client-deck": "presentation", "rehearse-client-call": "microphone", "update-after-change": "refresh",
+  "propose-next-modules": "puzzle", "plan-go-live": "rocket", "train-client-users": "school", "write-support-runbook": "lifebuoy",
+  "log-correction": "clipboard-x", "run-project-retro": "bulb",
+};
 const THEMES = {
   light: { sheet: "#DDE2E7", edge: "#C3CAD2", ink: "#1B2230", soft: "#4A5566", page: "#1F2328" },
   dark: { sheet: "#1D2430", edge: "#333D4D", ink: "#F0F3F7", soft: "#AEB8C6", page: "#E6EDF3" },
@@ -58,21 +75,35 @@ const skills = CATS.flatMap((cat) =>
     return { name, cat, used: !/^Status: drafted from general practice/m.test(body) };
   }));
 
+// ---- icons ----
+for (const s of skills) {
+  const icon = ICONS[s.name];
+  if (!icon) throw new Error(`${s.name} has no icon. Choose one in ICONS.`);
+  const drawing = Array.isArray(icon) ? icon
+    : [...fs.readFileSync(path.join(here, "node_modules/@tabler/icons/icons/outline", `${icon}.svg`), "utf8").matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
+  s.icon = drawing.join("");
+}
+for (const name of Object.keys(ICONS)) if (!skills.some((s) => s.name === name)) throw new Error(`ICONS lists ${name}, which is not a skill.`);
+if (new Set(skills.map((s) => s.icon)).size !== skills.length) throw new Error("Two skills have the same icon.");
+const stamp = (s, cx, cy, size, weight = 2) =>
+  `<path transform="translate(${n1(cx - size / 2)} ${n1(cy - size / 2)}) scale(${Math.round((size / 24) * 1000) / 1000})" fill="none" stroke="${s.used ? s.cat.ink : s.cat.color}" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round" d="${s.icon}"/>`;
+
 // ---- nesting on a grid ----
-const C = 40, W = 1280, H = 520, KERF = 4;
+const C = 40, W = 1280, H = 560, KERF = 4;
 const TITLE = { x: 1, y: 1, w: 12, h: 8 };
 const key = (x, y) => `${x},${y}`;
 const xy = (k) => k.split(",").map(Number);
 const near = (k) => { const [x, y] = xy(k); return [key(x + 1, y), key(x - 1, y), key(x, y + 1), key(x, y - 1)]; };
 
+// Columns are filled two at a time, up and then down, so that a two by two icon always fits.
 const cells = [];
-for (let x = 1; x < W / C - 1; x++) {
-  const column = [];
+for (let x = 1; x < W / C - 1; x += 2) {
+  const rows = [];
   for (let y = 1; y < H / C - 1; y++) {
     const inTitle = x >= TITLE.x && x < TITLE.x + TITLE.w && y >= TITLE.y && y < TITLE.y + TITLE.h;
-    if (!inTitle) column.push(key(x, y));
+    if (!inTitle) rows.push([key(x, y), key(x + 1, y)]);
   }
-  cells.push(...(x % 2 ? column : column.reverse()));
+  cells.push(...(x % 4 === 1 ? rows : rows.reverse()).flat());
 }
 
 const outline = (piece) => {
@@ -98,9 +129,17 @@ const outline = (piece) => {
 
 const split = (band, count) => {
   let best = null;
-  for (let round = 0; round < 1500; round++) {
+  for (let round = 0; round < 6000; round++) {
     const free = new Set(band), pieces = [];
-    for (let i = 0; i < count; i++) { const k = pick([...free]); free.delete(k); pieces.push([k]); }
+    // Each part starts as a two by two block, which leaves room for its icon.
+    for (let i = 0; i < count; i++) {
+      const blocks = [...free].map((k) => { const [x, y] = xy(k); return [k, key(x + 1, y), key(x, y + 1), key(x + 1, y + 1)]; })
+        .filter((b) => b.every((k) => free.has(k)));
+      if (!blocks.length) break;
+      const block = pick(blocks);
+      block.forEach((k) => free.delete(k)); pieces.push(block);
+    }
+    if (pieces.length < count) continue;
     while (free.size) {
       const order = pieces.map((p, i) => i).sort((a, b) => pieces[a].length - pieces[b].length);
       let grown = false;
@@ -127,6 +166,7 @@ const split = (band, count) => {
 };
 
 const drawPart = (piece, loop) => {
+  const block = piece.slice(0, 4), [ix, iy] = xy(block[0]);
   const pts = loop.map((p, i) => {
     const a = loop.at(i - 1), b = loop[(i + 1) % loop.length];
     const d1 = [Math.sign(p[0] - a[0]), Math.sign(p[1] - a[1])], d2 = [Math.sign(b[0] - p[0]), Math.sign(b[1] - p[1])];
@@ -141,32 +181,21 @@ const drawPart = (piece, loop) => {
     let cut = 5, straight = false;
     const roll = rnd();
     if (p.convex && big < 3 && roll < 0.5) {
-      cut = Math.min(room, roll < 0.27 ? 24 : 32); straight = roll < 0.27; big++;
-      busy.add(key(p.cell[0] - (p.d1[0] - p.d2[0] > 0 ? 1 : 0), p.cell[1] - (p.d1[1] - p.d2[1] > 0 ? 1 : 0)));
+      const corner = key(p.cell[0] - (p.d1[0] - p.d2[0] > 0 ? 1 : 0), p.cell[1] - (p.d1[1] - p.d2[1] > 0 ? 1 : 0));
+      cut = Math.min(room, block.includes(corner) ? 14 : roll < 0.27 ? 24 : 32); straight = roll < 0.27; big++;
+      busy.add(corner);
     }
     const s = [n1(p.x - p.d1[0] * cut), n1(p.y - p.d1[1] * cut)], e = [n1(p.x + p.d2[0] * cut), n1(p.y + p.d2[1] * cut)];
     d += `${i ? "L" : "M"}${s}${straight ? `L${e}` : `A${cut} ${cut} 0 0 ${p.convex ? 1 : 0} ${e}`}`;
   });
   d += "Z";
-  // Bolt holes and slots
-  const spots = piece.filter((k) => !busy.has(k));
+  // Bolt holes, away from the icon
   const circle = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-  const taken = new Set();
-  if (rnd() < 0.5) {
-    const a = spots.find((k) => spots.includes(near(k)[0]) || spots.includes(near(k)[2]));
-    if (a) {
-      const across = spots.includes(near(a)[0]), [x, y] = xy(a), cx = (x + 0.5) * C, cy = (y + 0.5) * C;
-      d += across ? `M${cx} ${cy - 6}h${C}a6 6 0 0 1 0 12h${-C}a6 6 0 0 1 0 -12Z` : `M${cx - 6} ${cy}v${C}a6 6 0 0 0 12 0v${-C}a6 6 0 0 0 -12 0Z`;
-      taken.add(a).add(near(a)[across ? 0 : 2]);
-    }
-  }
-  const wide = rnd() < 0.35;
-  spots.filter((k) => !taken.has(k)).sort(() => rnd() - 0.5).slice(0, wide ? 1 : 3).forEach((k) => {
+  piece.slice(4).filter((k) => !busy.has(k)).sort(() => rnd() - 0.5).slice(0, 2).forEach((k) => {
     const [x, y] = xy(k);
-    d += circle((x + 0.5) * C, (y + 0.5) * C, wide ? 11 : 5);
+    d += circle((x + 0.5) * C, (y + 0.5) * C, 5);
   });
-  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
-  return { d, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+  return { d, at: [(ix + 1) * C, (iy + 1) * C] };
 };
 
 seed = 11;
@@ -194,7 +223,7 @@ for (const [theme, t] of Object.entries(THEMES)) {
   const b = display.getPath("FDE", 0, 0, size).getBoundingBox();
   save(`banner-${theme}.svg`, svg(W, H, "FDE skills",
     `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="${t.sheet}" stroke="${t.edge}" stroke-width="2"/>` +
-    skills.map((s) => part(s)).join("") +
+    skills.map((s) => part(s) + stamp(s, ...s.at, 54)).join("") +
     type(display, "FDE", 44 - b.x1, 44 - b.y1, size, t.ink)));
 }
 
@@ -239,10 +268,9 @@ for (const [theme, t] of Object.entries(THEMES)) {
 
 // ---- one image per skill ----
 fs.rmSync(path.join(out, "parts"), { recursive: true, force: true });
+const PLATE = "M9 2H39L46 9V41A5 5 0 0 1 41 46H9L2 39V7A5 5 0 0 1 7 2Z";
 for (const s of skills) {
-  const [x1, y1, x2, y2] = s.box, k = 40 / Math.max(x2 - x1, y2 - y1, 150);
-  const dx = 24 - (k * (x1 + x2)) / 2, dy = 24 - (k * (y1 + y2)) / 2;
   save(`parts/${s.name}.svg`, svg(48, 48, s.used ? "Used on a project" : "Not used on a project yet",
-    `<g transform="translate(${n1(dx)} ${n1(dy)}) scale(${Math.round(k * 1000) / 1000})">${part(s, 7)}</g>`));
+    part({ ...s, d: PLATE }, 2) + stamp(s, 24, 24, 31)));
 }
 console.log(`${skills.length} parts drawn, ${skills.filter((s) => !s.used).length} as outlines.`);

@@ -84,6 +84,10 @@ class CheckSkills(unittest.TestCase):
         self.edit("CHANGELOG.md", "## 0.", "## 9.")
         self.fails_with("has no entry for version")
 
+    def test_icon_used_twice(self):
+        shutil.copy(self.root / "assets/parts/create-brd.svg", self.root / "assets/parts/create-ard.svg")
+        self.fails_with("has the same icon as")
+
     def test_description_must_say_when(self):
         self.edit(BRD, "description: Use when", "description: Good when")
         self.fails_with("must start with 'Use'")

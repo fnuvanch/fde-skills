@@ -34,7 +34,7 @@ GitHub runs the same checks on every pull request, except for client names, and 
 
 ## Redraw the pictures
 
-The banner, map and part images are drawn from the skills folder. Don't edit them by hand. You need Node 22 and internet access:
+The banner, map and icons are drawn from the skills folder. Don't edit them by hand. A new skill needs its own icon: choose one from [Tabler Icons](https://tabler.io/icons) that no other skill uses, and add its name to `ICONS` in `assets/source/make-art.mjs`. You need Node 22 and internet access:
 
 ```
 cd assets/source && npm ci && npm run make

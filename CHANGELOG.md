@@ -5,6 +5,7 @@
 - `start-client-project` now copies a starter folder with the empty project files.
 - Added the MIT license, this changelog, a contribution guide with a style guide, and issue and pull request forms.
 - Added instructions for using the skills outside Claude Code.
+- Each skill has its own icon, in the color of its stage.
 - GitHub now checks that the pictures match the skills.
 
 ## 0.2.0, December 2026

@@ -95,7 +95,7 @@ parts = {p.stem: p.read_text() for p in (ROOT / "assets/parts").glob("*.svg")}
 for name in sorted(set(parts) ^ set(skills)):
     problems.append(f"assets/parts: {name} is out of step with the skills, so redraw the pictures")
 for name in sorted(set(parts) & set(skills)):
-    if ('fill="none"' in parts[name]) != (name in unused):
+    if ("Not used on a project yet" in parts[name]) != (name in unused):
         problems.append(f"assets/parts: {name} is drawn wrongly as used or not used, so redraw the pictures")
 
 # start-client-project is the map, so every other skill must be on it.
@@ -107,6 +107,13 @@ if "start-client-project" in skills:
             problems.append(f"start-client-project: does not mention {name}")
         elif bool(any(marks)) != (name in unused):
             problems.append(f"start-client-project: {name} is starred wrongly as used or not used")
+
+icons = {}
+for name in sorted(set(parts) & set(skills)):
+    icon = re.search(r' d="([^"]+)"/></svg>', parts[name])
+    twin = icons.setdefault(icon.group(1) if icon else name, name)
+    if twin != name:
+        problems.append(f"assets/parts: {name} has the same icon as {twin}")
 
 # The starter files must have the same tables as the skills that fill them in.
 tables = {line.strip() for _, text in skills.values() for line in text.splitlines() if line.startswith("|")}
