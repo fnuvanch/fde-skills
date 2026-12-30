@@ -48,9 +48,9 @@ List this client's names, people, products and places in `private-words.txt`, on
 ## 5. Propose
 
 1. Make a branch, such as `retro-2`.
-2. Edit one skill per commit, with the reason and no client names. If the commit adds, removes or first uses a skill, include its row and the counts in `README.md`, its row in `start-client-project`, and the redrawn pictures. To redraw, run `npm ci && npm run make` in `assets/source`, with Node 18 or later and internet access.
+2. Edit one skill per commit, with the reason and no client names. If the commit adds, removes or first uses a skill, include its row and the counts in `README.md`, its row in `start-client-project`, and the redrawn pictures. To redraw, run `npm ci && npm run make` in `assets/source`, with Node 22 and internet access.
 3. Update `TRACK-RECORD.md`: this project's row, the types of correction, and the watchlist.
-4. Raise the version in `.claude-plugin/plugin.json`, so that installed copies update.
+4. Raise the version in `.claude-plugin/plugin.json`, so that installed copies update, and add a line to `CHANGELOG.md`.
 5. Open a pull request with a table: general description of the correction, cause, edit. List what you decided not to change.
 
 Leave merging to the person. If they decline an edit, remove it from the branch and add it with their reason to "Declined edits" in `TRACK-RECORD.md`, before they merge. After merging, remind them to update the installed plugin.

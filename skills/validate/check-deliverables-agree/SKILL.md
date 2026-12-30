@@ -24,7 +24,7 @@ Search every file for old wording or figures with the script that comes with thi
 
 `python3 "${CLAUDE_SKILL_DIR}/scripts/find_terms.py" FOLDER "old label" "12,300"`
 
-It reads Word, PowerPoint, Excel, text and zip files, and PDFs if `pdftotext` is installed. It skips folders named `archive`. It lists any file it couldn't read, and those need checking by eye, as do screenshots. "Nothing found" covers only the files it read.
+If that path doesn't work, look in the `scripts` folder beside this file. It reads Word, PowerPoint, Excel, text and zip files, and PDFs if `pdftotext` is installed. It skips folders named `archive`. It lists any file it couldn't read, and those need checking by eye, as do screenshots. "Nothing found" covers only the files it read.
 
 ## Each file
 

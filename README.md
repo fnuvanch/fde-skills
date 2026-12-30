@@ -5,11 +5,13 @@
 
 # FDE skills
 
+[![Check skills](https://github.com/fnuvanch/fde-skills/actions/workflows/check.yml/badge.svg)](https://github.com/fnuvanch/fde-skills/actions/workflows/check.yml)
+
 35 skills for Claude that take a client project from the first vague brief to a tool people use every day. Each skill does one job. `start-client-project` tells you which one comes next.
 
 ## Install
 
-In Claude Code, with a GitHub login that can read this private repository:
+In Claude Code:
 
 ```
 /plugin marketplace add fnuvanch/fde-skills
@@ -18,7 +20,22 @@ In Claude Code, with a GitHub login that can read this private repository:
 
 Then ask in plain words, such as "create a BRD for this project", or type `/fde-skills:create-brd`.
 
-To get changes after a merge, run `/plugin marketplace update fde-skills`, then update the plugin.
+To get changes after a merge, run `/plugin marketplace update fde-skills`, then update the plugin. The [changelog](CHANGELOG.md) lists what changed, including new names.
+
+<details>
+<summary>Use them in Codex, Cursor or another AI tool</summary>
+
+Each skill is a plain Markdown file in the open [Agent Skills](https://agentskills.io) format. If your tool supports that format, this copies the skills into your project. It needs Node, and asks which tool you use:
+
+```
+npx skills add fnuvanch/fde-skills
+```
+
+For any other assistant, open a skill's `SKILL.md`, and paste everything below the second `---` line into the chat with your request.
+
+Two things differ outside Claude Code. The skills marked "Not used yet" may load by themselves. Where a skill says `${CLAUDE_SKILL_DIR}`, read it as the folder that holds that `SKILL.md`.
+
+</details>
 
 ## How a project runs
 
@@ -29,12 +46,29 @@ To get changes after a merge, run `/plugin marketplace update fde-skills`, then 
   <img src="assets/map-light.svg" width="100%" alt="Seven stages in order: Discovery, Data, Build, Validate, Documents, Deliver and Improve. Corrections from each project lead back to the start as edits you approve.">
 </picture>
 
+### What a project folder looks like
+
+`start-client-project` sets this up from a [starter folder](skills/discovery/start-client-project/assets/starter-project), and the other skills keep it up to date:
+
+```
+client-project/
+├── raw/                 Original files, never edited
+├── deliverables/        Current versions only
+├── archive/             Dated earlier versions, and anything already sent
+├── brief-checklist.md   Who the user is, and every request
+├── assumptions.md       Each assumption, its value and who confirmed it
+├── data-issues.md       Each data problem and how it was treated
+└── project-log.md       Each correction and its cause
+```
+
 ## Skills
 
 Every skill is one of the parts in the picture at the top.
 
 - **Filled part** (23 skills): based on one complete practice build in December 2026, with made-up client data.
 - **Outlined part** (12 skills): drafted from general practice and not used on a project yet. Claude won't open these by itself. Type the name, such as `/fde-skills:run-discovery-call`.
+
+An outlined part is filled in after three things: the skill has been used on a project, it has been corrected from what happened, and the owner has merged that change. Being well written isn't enough.
 
 No skill has been used on a second project yet.
 
@@ -130,9 +164,10 @@ Record corrections and turn them into better skills.
 4. **Approve.** You merge what you agree with. Nothing changes without that.
 5. **Compare.** The track record shows whether corrections are falling from one project to the next.
 
-## Rules for this repository
+## Contribute
 
-- No client names, figures, quotes or files. Examples are invented.
-- Before each commit, run `python3 scripts/check_skills.py`. It needs a list of client names in `private-words.txt`, one per line. Git ignores that file.
-- Test the scripts with `python3 -m unittest discover tests`. GitHub runs both checks on every pull request, except the client names.
-- When a skill is added, removed or used for the first time, redraw the pictures: `cd assets/source && npm ci && npm run make`.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It covers how to suggest a change, the style guide, the checks and how to redraw the pictures. The main rule is that no client information goes in this repository, even disguised.
+
+## License
+
+[MIT](LICENSE). You can use, change and share these skills, including at work, if you keep the license notice.

@@ -1,10 +1,11 @@
 {
   "name": "fde-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Skills for forward deployed engineering work, from a client brief to a tool in daily use, with a loop that improves them after each project.",
   "author": {
     "name": "fnuvanch"
   },
+  "license": "MIT",
   "skills": [
     "./skills/discovery",
     "./skills/data",
