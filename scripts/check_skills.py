@@ -58,6 +58,10 @@ for path in sorted(ROOT.glob("skills/*/*/SKILL.md")):
         problems.append(f"{rel}: name must be lowercase words joined by hyphens")
     if len(description) > 1024 or "<" in description or ">" in description:
         problems.append(f"{rel}: description is too long or has angle brackets")
+    if not description.startswith("Use "):
+        problems.append(f"{rel}: description must start with 'Use' and say when")
+    if "\u2014" in text:
+        problems.append(f"{rel}: has an em dash, which the style guide rules out")
     if ": " in description and description[0] not in "\"'":
         problems.append(f"{rel}: a colon and space in the description breaks the YAML")
     if len(text.splitlines()) > MAX_LINES:
@@ -69,12 +73,12 @@ for path in sorted(ROOT.glob("skills/*/*/SKILL.md")):
     if (STATUS in text) != (fields.get("disable-model-invocation") == "true"):
         problems.append(f"{rel}: the status note and disable-model-invocation must be added and removed together")
     for file in re.findall(r"`(references/[^`]+)`|\$\{CLAUDE_SKILL_DIR\}/([\w./-]+)", text):
-        if not (path.parent / (file[0] or file[1])).is_file():
+        if not (path.parent / (file[0] or file[1])).exists():
             problems.append(f"{rel}: refers to {file[0] or file[1]}, which does not exist")
 
 # README: every skill listed once, marked if unused, with the right counts.
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-listed = set(re.findall(r"\]\((skills/[^)]+)\)", readme))
+listed = set(re.findall(r"\]\((skills/[^)]+/SKILL\.md)\)", readme))
 actual = {rel.as_posix() for rel, _ in skills.values()}
 problems += [f"README.md: does not list {p}" for p in sorted(actual - listed)]
 problems += [f"README.md: lists {p}, which does not exist" for p in sorted(listed - actual)]
@@ -91,7 +95,7 @@ parts = {p.stem: p.read_text() for p in (ROOT / "assets/parts").glob("*.svg")}
 for name in sorted(set(parts) ^ set(skills)):
     problems.append(f"assets/parts: {name} is out of step with the skills, so redraw the pictures")
 for name in sorted(set(parts) & set(skills)):
-    if ('fill="none"' in parts[name]) != (name in unused):
+    if ("Not used on a project yet" in parts[name]) != (name in unused):
         problems.append(f"assets/parts: {name} is drawn wrongly as used or not used, so redraw the pictures")
 
 # start-client-project is the map, so every other skill must be on it.
@@ -104,6 +108,20 @@ if "start-client-project" in skills:
         elif bool(any(marks)) != (name in unused):
             problems.append(f"start-client-project: {name} is starred wrongly as used or not used")
 
+icons = {}
+for name in sorted(set(parts) & set(skills)):
+    icon = re.search(r' d="([^"]+)"/></svg>', parts[name])
+    twin = icons.setdefault(icon.group(1) if icon else name, name)
+    if twin != name:
+        problems.append(f"assets/parts: {name} has the same icon as {twin}")
+
+# The starter files must have the same tables as the skills that fill them in.
+tables = {line.strip() for _, text in skills.values() for line in text.splitlines() if line.startswith("|")}
+for path in sorted(ROOT.glob("skills/*/*/assets/starter-project/*.md")):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("|") and line.strip() not in tables:
+            problems.append(f"{path.relative_to(ROOT)}: its table doesn't match any skill")
+
 # A hyphenated name in backticks that starts like a skill must be a real skill.
 verbs = {name.split("-")[0] for name in skills}
 for name, (rel, text) in skills.items():
@@ -111,8 +129,11 @@ for name, (rel, text) in skills.items():
         if ref.split("-")[0] in verbs and ref not in skills and ref not in NOT_SKILLS:
             problems.append(f"{rel}: refers to {ref}, which does not exist")
 
+changelog = ROOT / "CHANGELOG.md"
 plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
 market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+if not changelog.exists() or f"## {plugin['version']}," not in changelog.read_text(encoding="utf-8"):
+    problems.append(f"CHANGELOG.md: has no entry for version {plugin['version']}")
 declared = {Path(p).name for p in plugin["skills"]}
 folders = {rel.parts[1] for rel, _ in skills.values()}
 for category in sorted(folders ^ declared):

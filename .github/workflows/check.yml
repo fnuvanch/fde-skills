@@ -6,9 +6,27 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  skills:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: The list of client names is never committed
+        run: test ! -e private-words.txt
       - run: python3 scripts/check_skills.py --no-private-words
       - run: python3 -m unittest discover tests
+  pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci && npm run make
+        working-directory: assets/source
+      - name: The pictures match the skills
+        run: |
+          git add -A assets
+          git diff --cached --stat --exit-code || { echo "Redraw them: cd assets/source && npm ci && npm run make"; exit 1; }

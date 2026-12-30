@@ -9,7 +9,11 @@ Check what the employer and the client allow before putting client data into any
 
 ## 1. Set up
 
-Create these in the client project's own folder, never in the skills repository. If the client already has a repository with its own layout, follow theirs and keep the four files somewhere the client won't receive them.
+Copy the starter folder into the client project's own folder, never into the skills repository:
+
+`cp -Rn "${CLAUDE_SKILL_DIR}/assets/starter-project/." PROJECT_FOLDER/`
+
+It never replaces a file that is already there. If the client already has a repository with its own layout, follow theirs and keep the four files somewhere the client won't receive them.
 
 | Path | Holds | Kept by |
 |---|---|---|

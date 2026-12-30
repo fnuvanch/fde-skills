@@ -76,6 +76,22 @@ class CheckSkills(unittest.TestCase):
         (self.root / "skills/data/clean-client-data/references/costing-and-margin.md").unlink()
         self.fails_with("costing-and-margin.md, which does not exist")
 
+    def test_starter_table_out_of_step(self):
+        self.edit("skills/discovery/start-client-project/assets/starter-project/assumptions.md", "Confirmed by", "Agreed by")
+        self.fails_with("table doesn't match")
+
+    def test_version_without_a_changelog_entry(self):
+        self.edit("CHANGELOG.md", "## 0.", "## 9.")
+        self.fails_with("has no entry for version")
+
+    def test_icon_used_twice(self):
+        shutil.copy(self.root / "assets/parts/create-brd.svg", self.root / "assets/parts/create-ard.svg")
+        self.fails_with("has the same icon as")
+
+    def test_description_must_say_when(self):
+        self.edit(BRD, "description: Use when", "description: Good when")
+        self.fails_with("must start with 'Use'")
+
 
 if __name__ == "__main__":
     unittest.main()
